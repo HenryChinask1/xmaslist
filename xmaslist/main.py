@@ -1,5 +1,5 @@
 import random, smtplib
-from emails import sender_email, santas, secret_keeper
+from emails import sender_email, gloria_santas, gloria_secret_keeper
 from email.mime.text import MIMEText
 
 class Name:
@@ -14,7 +14,7 @@ def create_names() -> tuple[list[Name], list[Name]]:
     picks: list[Name] = []
 
     # Load in your gang from emails.py
-    for name, (email, exclusions) in santas.items():
+    for name, (email, exclusions) in gloria_santas.items():
         name = Name(name, email, exclusions)
         names.append(name)
         picks.append(name)
@@ -61,9 +61,9 @@ def main():
         recipients: str = recipient.email
         send_email(subject, body, sender, recipients, password)
 
-    # Send the all picks list to the secret_keeper to check.
+    # Send the all picks list to the gloria_secret_keeper to check.
     allBody: str = f'The secret santa picks are {allPicks}.\n\nIt took {trys} repicks to get it right.'
-    knows_all: Name = Name(secret_keeper[0], secret_keeper[1], [secret_keeper[0]])
+    knows_all: Name = Name(gloria_secret_keeper[0], gloria_secret_keeper[1], [gloria_secret_keeper[0]])
     send_email("All secret santa picks", allBody, sender_email['email'], knows_all.email, sender_email['key'])
 
 if __name__ == '__main__':
